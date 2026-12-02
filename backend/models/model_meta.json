@@ -1,0 +1,143 @@
+{
+  "model_name": "RandomForest",
+  "model_version": "20261130",
+  "task": "multiclass (0 = no diabetes, 1 = prediabetes, 2 = diabetes)",
+  "feature_order": [
+    "HighBP",
+    "HighChol",
+    "CholCheck",
+    "BMI",
+    "Smoker",
+    "Stroke",
+    "HeartDiseaseorAttack",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "AnyHealthcare",
+    "NoDocbcCost",
+    "GenHlth",
+    "MentHlth",
+    "PhysHlth",
+    "DiffWalk",
+    "Sex",
+    "Age",
+    "Education",
+    "Income"
+  ],
+  "risk_bands": [
+    [
+      "Low",
+      0.0
+    ],
+    [
+      "Moderate",
+      0.12
+    ],
+    [
+      "High",
+      0.3
+    ],
+    [
+      "Very high",
+      0.5
+    ]
+  ],
+  "best_params": {
+    "n_estimators": 200,
+    "max_depth": 20,
+    "min_samples_leaf": 5,
+    "max_features": 0.5
+  },
+  "train_rows": 183824,
+  "test_rows": 45957,
+  "test_metrics_3class": {
+    "f1_macro": 0.4351204446232659,
+    "balanced_accuracy": 0.4922556531641285,
+    "accuracy": 0.7068346497813173,
+    "roc_auc_ovr_macro": 0.7387447766530325,
+    "pr_auc_macro": 0.4624210063791292
+  },
+  "test_classification_report": {
+    "No diabetes": {
+      "precision": 0.9288006214746513,
+      "recall": 0.7234294433336841,
+      "f1-score": 0.8133512770079415,
+      "support": 38012.0
+    },
+    "Prediabetes": {
+      "precision": 0.025109170305676855,
+      "recall": 0.04967602591792657,
+      "f1-score": 0.03335750543872371,
+      "support": 926.0
+    },
+    "Diabetes": {
+      "precision": 0.3401983744317399,
+      "recall": 0.7036614902407751,
+      "f1-score": 0.45865255142313227,
+      "support": 7019.0
+    },
+    "accuracy": 0.7068346497813173,
+    "macro avg": {
+      "precision": 0.431369388737356,
+      "recall": 0.4922556531641285,
+      "f1-score": 0.4351204446232659,
+      "support": 45957.0
+    },
+    "weighted avg": {
+      "precision": 0.8206948387695864,
+      "recall": 0.7068346497813173,
+      "f1-score": 0.7434619328959919,
+      "support": 45957.0
+    }
+  },
+  "test_metrics_at_risk": {
+    "at_risk_roc_auc": 0.8027405061778046,
+    "at_risk_pr_auc": 0.44822450065134495,
+    "at_risk_base_rate": 0.17287899558282743,
+    "calibrated_mean_score": 0.17359769323419286,
+    "bands": {
+      "Low": {
+        "share_of_test_people": 0.48273385991252693,
+        "actual_prediabetes_or_diabetes_rate": 0.04475997295469912
+      },
+      "Moderate": {
+        "share_of_test_people": 0.30622103270448464,
+        "actual_prediabetes_or_diabetes_rate": 0.19462801108505648
+      },
+      "High": {
+        "share_of_test_people": 0.158800617968971,
+        "actual_prediabetes_or_diabetes_rate": 0.3875034255960537
+      },
+      "Very high": {
+        "share_of_test_people": 0.05224448941401745,
+        "actual_prediabetes_or_diabetes_rate": 0.5768429820907955
+      }
+    }
+  },
+  "global_feature_importance": {
+    "BMI": 0.1636516932601541,
+    "Age": 0.13103871587036045,
+    "Income": 0.09868728510509758,
+    "GenHlth": 0.08313743597728372,
+    "PhysHlth": 0.08265237077792463,
+    "MentHlth": 0.06790414150029077,
+    "Education": 0.06379033538799896,
+    "HighBP": 0.05977798530317358,
+    "Smoker": 0.034452609234354434,
+    "Fruits": 0.03358189845368228,
+    "Sex": 0.03289787593013963,
+    "HighChol": 0.028443608248777497,
+    "PhysActivity": 0.027715195489487258,
+    "Veggies": 0.023686571242337875,
+    "DiffWalk": 0.018894044633206895,
+    "HeartDiseaseorAttack": 0.013210257856631592,
+    "NoDocbcCost": 0.011742568750191891,
+    "HvyAlcoholConsump": 0.007833037674073439,
+    "Stroke": 0.007080735766386221,
+    "AnyHealthcare": 0.005829332760310925,
+    "CholCheck": 0.0039923007781364275
+  },
+  "sklearn_version": "1.9.1",
+  "python_version": "3.12.3"
+}

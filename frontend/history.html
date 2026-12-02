@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History | NoDiabeto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="protectedPage">
+
+  <header class="navbar">
+    <a class="brand" href="home.html">NoDiabeto</a>
+    <nav class="navLinks">
+      <a class="navLink" href="home.html">Home</a>
+      <a class="navLink" href="questionnaire.html">Questionnaire</a>
+      <a class="navLink" href="dashboard.html">Dashboard</a>
+      <a class="navLink active" href="history.html">History</a>
+    </nav>
+    <div class="navUser">
+      <span class="avatar" id="userInitial">?</span>
+      <button class="textButton" id="logoutButton" type="button">Log out</button>
+    </div>
+  </header>
+
+    <main class="page">
+    <section class="sectionHeader">
+      <h1>Your history</h1>
+      <span class="mutedText" id="historyCountText"></span>
+    </section>
+
+    <div class="emptyState" id="historyEmptyState">
+      <h2>Sorry, there's no dashboard history yet.</h2>
+      <p>Once you finish the questionnaire, each result is saved here with its date, so you can see whether things are moving the right way.</p>
+      <a class="button buttonCoral" href="questionnaire.html">Start the questionnaire</a>
+    </div>
+
+    <div class="historyList hidden" id="historyList"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | NoDiabeto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="protectedPage">
+
+  <header class="navbar">
+    <a class="brand" href="home.html">NoDiabeto</a>
+    <nav class="navLinks">
+      <a class="navLink" href="home.html">Home</a>
+      <a class="navLink" href="questionnaire.html">Questionnaire</a>
+      <a class="navLink active" href="dashboard.html">Dashboard</a>
+      <a class="navLink" href="history.html">History</a>
+    </nav>
+    <div class="navUser">
+      <span class="avatar" id="userInitial">?</span>
+      <button class="textButton" id="logoutButton" type="button">Log out</button>
+    </div>
+  </header>
+
+      <main class="page">
+    <section class="heroPanel">
+      <p class="heroLabel" id="todayLabel">Today</p>
+      <h1><span class="timeGreeting">Good evening</span>, <span class="userNameText">friend</span>.</h1>
+      <p class="heroLead">Here's where your habits put you right now.</p>
+
+      <div class="resultRow">
+        <div>
+          <p class="heroLabel">Your risk level</p>
+          <p class="riskValue" id="riskLevelValue">Pending</p>
+          <p class="heroLead" id="riskMeaningText">Take the questionnaire to see your result here.</p>
+        </div>
+
+        <div>
+          <div class="levelScale" id="levelScale">
+            <span class="levelChip">Low</span>
+            <span class="levelChip">Moderate</span>
+            <span class="levelChip">High</span>
+            <span class="levelChip">Very high</span>
+          </div>
+          <div class="miniStats">
+            <div>
+              <span class="heroLabel">Risk score</span>
+              <strong id="riskScoreValue">Pending</strong>
+            </div>
+            <div>
+              <span class="heroLabel">Confidence</span>
+              <strong id="confidenceValue">Pending</strong>
+            </div>
+            <div class="hidden" id="changeStatBox">
+              <span class="heroLabel">Since last check</span>
+              <strong id="changeValue">None</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="buttonRow">
+        <a class="button buttonOutline" href="questionnaire.html">Retake the questionnaire</a>
+        <a class="button buttonOutline hidden" id="latestResultButton" href="dashboard.html">Back to latest result</a>
+        <a class="hidden" id="allHistoryLink" href="history.html">All history</a>
+      </div>
+    </section>
+
+    <section class="card hidden" id="trendCard">
+      <div class="sectionHeader">
+        <h2>Your score over time</h2>
+        <span class="mutedText" id="totalChecksText"></span>
+      </div>
+      <p class="mutedText hidden" id="trendSingleNote">This is your first check. Take the questionnaire again later to track how your score moves over time.</p>
+      <div class="trendChartWrap hidden" id="trendChartWrap">
+        <svg class="trendChart" id="trendChart" viewBox="0 0 640 210" role="img" aria-label="Risk score trend over time"></svg>
+      </div>
+    </section>
+
+    <section class="lowerGrid hidden" id="dashboardDetailsGrid">
+      <article class="card">
+        <h2>What to change first</h2>
+        <ol class="priorityList" id="recommendationList"></ol>
+      </article>
+
+      <article class="card">
+        <h2>What's pushing your number</h2>
+        <div class="divergingLegend">
+          <span>Lowers score</span>
+          <span>0</span>
+          <span>Raises score</span>
+        </div>
+        <div class="divergingChart" id="factorChart"></div>
+      </article>
+    </section>
+
+    <details class="answersBox hidden" id="allFactorsBox">
+      <summary>All 21 factors breakdown</summary>
+      <div class="divergingLegend">
+        <span>Lowers score</span>
+        <span>0</span>
+        <span>Raises score</span>
+      </div>
+      <div class="divergingChart" id="allFactorChart"></div>
+    </details>
+
+    <details class="answersBox hidden" id="answersBox">
+      <summary>Your answers</summary>
+      <ul class="listRows" id="answerList"></ul>
+    </details>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

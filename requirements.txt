@@ -1,0 +1,15 @@
+# Versions below are the ones the app and model.pkl were built and tested with.
+# scikit-learn, numpy and pandas MUST match: a pickle written with one scikit-learn version
+# is not guaranteed to load with another.
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+scikit-learn==1.9.1
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+joblib==1.6.0
+
+# only for running the tests
+pytest==9.2.0
+httpx==0.29.0

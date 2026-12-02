@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | NoDiabeto</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body class="protectedPage">
+
+  <header class="navbar navbarDark">
+    <a class="brand" href="home.html">NoDiabeto</a>
+    <nav class="navLinks">
+      <a class="navLink active" href="home.html">Home</a>
+      <a class="navLink" href="questionnaire.html">Questionnaire</a>
+      <a class="navLink" href="dashboard.html">Dashboard</a>
+      <a class="navLink" href="history.html">History</a>
+    </nav>
+    <div class="navUser">
+      <span class="avatar" id="userInitial">?</span>
+      <button class="textButton" id="logoutButton" type="button">Log out</button>
+    </div>
+  </header>
+
+  <section class="heroFull">
+    <div class="heroInner">
+      <div class="heroContent">
+        <p class="heroGreeting"><span class="timeGreeting">Good evening</span>, <span class="userNameText">friend</span>.</p>
+        <h1>It can't hurt to be cautious.</h1>
+        <p class="heroLead">Answer a few questions about how you eat, live, and sleep. You'll get a risk level, what's pushing it up, and what to change first in only a few seconds.</p>
+
+        <div class="buttonRow heroActions">
+          <a class="button buttonCoral heroPill" href="questionnaire.html">Start the questionnaire</a>
+          <a class="button heroPillSecondary" href="dashboard.html">Skip to my dashboard</a>
+        </div>
+      </div>
+
+      <aside class="heroStatCard">
+        <p class="heroStatNumber">7 in 10</p>
+        <p class="heroStatCaption">adults with diabetes in Indonesia don't know they have diabetes.</p>
+      </aside>
+    </div>
+  </section>
+
+  <main class="page">
+    <section class="splitLists">
+      <div>
+        <h2>What you get</h2>
+        <ul class="plainList">
+          <li>A risk level from low to very high, with the score behind it.</li>
+          <li>The habits and reasons for your score.</li>
+          <li>A few suggestions of what to change and improve first.</li>
+          <li>A saved history, so you can see if things are improving through the weeks.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What you don't</h2>
+        <ul class="plainList">
+          <li>A replacement for seeing a doctor.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectionHeader">
+        <h2>Your last result</h2>
+        <a href="history.html">See all history</a>
+      </div>
+      <div class="emptyState" id="homeLastResultEmpty">
+        <h3>Nothing here yet.</h3>
+        <p>Finish the questionnaire and your result will show up here, with the date.</p>
+      </div>
+
+      <div class="card hidden" id="homeLastResultCard">
+        <div class="listRow">
+          <div>
+            <p class="mutedText" id="homeLastResultDate"></p>
+            <h3 id="homeLastResultTitle"></h3>
+            <p class="mutedText" id="homeLastResultMeaning"></p>
+          </div>
+          <div class="buttonRow">
+            <span class="tag" id="homeLastResultBadge"></span>
+            <a class="button buttonOutline" href="dashboard.html">Open dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>

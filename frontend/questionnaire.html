@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionnaire | NoDiabeto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="protectedPage">
+
+  <header class="navbar">
+    <a class="brand" href="home.html">NoDiabeto</a>
+    <nav class="navLinks">
+      <a class="navLink" href="home.html">Home</a>
+      <a class="navLink active" href="questionnaire.html">Questionnaire</a>
+      <a class="navLink" href="dashboard.html">Dashboard</a>
+      <a class="navLink" href="history.html">History</a>
+    </nav>
+    <div class="navUser">
+      <span class="avatar" id="userInitial">?</span>
+      <button class="textButton" id="logoutButton" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="questionLayout">
+      <aside class="questionAside">
+        <h1>A few questions about you and your health.</h1>
+        <p class="mutedText">Nothing here is a test. Answer as honestly as you can, and if you're not sure, pick the closest answer.</p>
+
+        <div class="progressTrack"><div class="progressFill" id="progressFill"></div></div>
+        <p class="progressText" id="progressText">0 of 21 answered</p>
+        <p class="mutedText" id="progressMessage">Start whenever you're ready.</p>
+      </aside>
+
+      <!-- Each field name matches a column the model was trained on, so do not rename them.
+           Yes or no answers are sent as 1 for yes and 0 for no. -->
+      <form class="questionForm" id="questionnaireForm">
+
+        <div class="questionItem">
+          <span class="questionNumber">1</span>
+          <div>
+            <p class="questionText" id="questionText1">Have you ever been told by a doctor, nurse, or other health professional that you have high blood pressure?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText1">
+              <label class="choice"><input type="radio" name="HighBP" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="HighBP" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> High blood pressure often shows up alongside diabetes, so it helps the model read your risk.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">2</span>
+          <div>
+            <p class="questionText" id="questionText2">Have you ever been told by a doctor, nurse, or other health professional that your blood cholesterol is high?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText2">
+              <label class="choice"><input type="radio" name="HighChol" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="HighChol" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> High cholesterol is another common companion of diabetes.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">3</span>
+          <div>
+            <p class="questionText" id="questionText3">Have you had your blood cholesterol checked within the past 5 years?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText3">
+              <label class="choice"><input type="radio" name="CholCheck" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="CholCheck" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> People who get regular checkups are more likely to have early signs noticed.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">4</span>
+          <div>
+            <p class="questionText">What are your height and weight?</p>
+            <div class="fieldRow">
+              <label class="formField">
+                <span>Height (cm)</span>
+                <input type="number" name="heightCm" min="100" max="250" step="1" placeholder="For example 165" required>
+              </label>
+              <label class="formField">
+                <span>Weight (kg)</span>
+                <input type="number" name="weightKg" min="25" max="300" step="0.1" placeholder="For example 60" required>
+              </label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Weight compared with height is one of the strongest signals for type 2 diabetes risk. We work out your BMI for you.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">5</span>
+          <div>
+            <p class="questionText" id="questionText5">Have you smoked at least 100 cigarettes (about 5 packs) in your entire life?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText5">
+              <label class="choice"><input type="radio" name="Smoker" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="Smoker" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Smoking is linked to a higher chance of developing diabetes.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">6</span>
+          <div>
+            <p class="questionText" id="questionText6">Have you ever been told you had a stroke?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText6">
+              <label class="choice"><input type="radio" name="Stroke" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="Stroke" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Stroke and diabetes share many of the same risk factors.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">7</span>
+          <div>
+            <p class="questionText" id="questionText7">Have you ever had coronary heart disease or a heart attack?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText7">
+              <label class="choice"><input type="radio" name="HeartDiseaseorAttack" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="HeartDiseaseorAttack" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Heart problems and diabetes often go together.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">8</span>
+          <div>
+            <p class="questionText" id="questionText8">In the past 30 days, have you done any physical activity or exercise, other than your regular job?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText8">
+              <label class="choice"><input type="radio" name="PhysActivity" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="PhysActivity" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Staying active helps your body use sugar better.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">9</span>
+          <div>
+            <p class="questionText" id="questionText9">Do you eat fruit one or more times a day?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText9">
+              <label class="choice"><input type="radio" name="Fruits" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="Fruits" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> What you eat day to day affects your blood sugar over time.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">10</span>
+          <div>
+            <p class="questionText" id="questionText10">Do you eat vegetables one or more times a day?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText10">
+              <label class="choice"><input type="radio" name="Veggies" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="Veggies" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Eating vegetables most days is linked to lower risk.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">11</span>
+          <div>
+            <p class="questionText" id="questionText11">Are you a heavy drinker? That means more than 14 drinks a week for men, or more than 7 for women.</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText11">
+              <label class="choice"><input type="radio" name="HvyAlcoholConsump" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="HvyAlcoholConsump" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Heavy drinking is linked to changes in weight and blood sugar.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">12</span>
+          <div>
+            <p class="questionText" id="questionText12">Do you have any kind of health care coverage, such as health insurance, a prepaid plan, or a government plan?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText12">
+              <label class="choice"><input type="radio" name="AnyHealthcare" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="AnyHealthcare" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Coverage affects how easily you can get checked and treated early.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">13</span>
+          <div>
+            <p class="questionText" id="questionText13">In the past 12 months, was there a time you needed to see a doctor but couldn't because of cost?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText13">
+              <label class="choice"><input type="radio" name="NoDocbcCost" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="NoDocbcCost" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Cost can stop people from getting checked, which is the exact gap this app tries to close.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">14</span>
+          <div>
+            <label class="questionText" for="GenHlth">In general, would you say your health is:</label>
+            <select id="GenHlth" name="GenHlth" required>
+              <option value="" disabled selected>Choose one</option>
+              <option value="1">Excellent</option>
+              <option value="2">Very good</option>
+              <option value="3">Good</option>
+              <option value="4">Fair</option>
+              <option value="5">Poor</option>
+            </select>
+            <p class="whyNote"><strong>Why we ask:</strong> How you feel overall says a lot, even before any test does.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">15</span>
+          <div>
+            <label class="questionText" for="MentHlth">Thinking about your mental health (stress, depression, and problems with emotions), for how many days in the past 30 was it not good?</label>
+            <input type="number" id="MentHlth" name="MentHlth" min="0" max="30" step="1" placeholder="0 to 30 days" required>
+            <p class="whyNote"><strong>Why we ask:</strong> Stress and low mood can change how you sleep, eat, and move.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">16</span>
+          <div>
+            <label class="questionText" for="PhysHlth">Thinking about your physical health (physical illness and injury), for how many days in the past 30 was it not good?</label>
+            <input type="number" id="PhysHlth" name="PhysHlth" min="0" max="30" step="1" placeholder="0 to 30 days" required>
+            <p class="whyNote"><strong>Why we ask:</strong> Ongoing physical problems can make it harder to stay active.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">17</span>
+          <div>
+            <p class="questionText" id="questionText17">Do you have serious difficulty walking or climbing stairs?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText17">
+              <label class="choice"><input type="radio" name="DiffWalk" value="1" required> Yes</label>
+              <label class="choice"><input type="radio" name="DiffWalk" value="0"> No</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> Trouble moving around can limit how active you can be.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">18</span>
+          <div>
+            <p class="questionText" id="questionText18">What is your biological sex?</p>
+            <div class="choiceRow" role="radiogroup" aria-labelledby="questionText18">
+              <label class="choice"><input type="radio" name="Sex" value="0" required> Female</label>
+              <label class="choice"><input type="radio" name="Sex" value="1"> Male</label>
+            </div>
+            <p class="whyNote"><strong>Why we ask:</strong> The data the model learned from shows small differences in risk between women and men.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">19</span>
+          <div>
+            <label class="questionText" for="Age">What is your age group?</label>
+            <select id="Age" name="Age" required>
+              <option value="" disabled selected>Choose one</option>
+              <option value="1">18 to 24</option>
+              <option value="2">25 to 29</option>
+              <option value="3">30 to 34</option>
+              <option value="4">35 to 39</option>
+              <option value="5">40 to 44</option>
+              <option value="6">45 to 49</option>
+              <option value="7">50 to 54</option>
+              <option value="8">55 to 59</option>
+              <option value="9">60 to 64</option>
+              <option value="10">65 to 69</option>
+              <option value="11">70 to 74</option>
+              <option value="12">75 to 79</option>
+              <option value="13">80 or older</option>
+            </select>
+            <p class="whyNote"><strong>Why we ask:</strong> Risk generally rises with age, so we compare you with people in your age group.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">20</span>
+          <div>
+            <label class="questionText" for="Education">What is the highest grade or year of school you completed?</label>
+            <select id="Education" name="Education" required>
+              <option value="" disabled selected>Choose one</option>
+              <option value="1">Never attended school, or only kindergarten</option>
+              <option value="2">Grades 1 to 8 (elementary)</option>
+              <option value="3">Grades 9 to 11 (some high school)</option>
+              <option value="4">Grade 12 or GED (high school graduate)</option>
+              <option value="5">College 1 to 3 years (some college or technical school)</option>
+              <option value="6">College 4 or more years (college graduate)</option>
+            </select>
+            <p class="whyNote"><strong>Why we ask:</strong> Education and income are linked to health outcomes in the data the model learned from. It's not a judgment of you.</p>
+          </div>
+        </div>
+
+        <div class="questionItem">
+          <span class="questionNumber">21</span>
+          <div>
+            <label class="questionText" for="Income">What is your annual household income from all sources?</label>
+            <select id="Income" name="Income" required>
+              <option value="" disabled selected>Choose one</option>
+              <option value="1">Less than $10,000</option>
+              <option value="2">$10,000 to $14,999</option>
+              <option value="3">$15,000 to $19,999</option>
+              <option value="4">$20,000 to $24,999</option>
+              <option value="5">$25,000 to $34,999</option>
+              <option value="6">$35,000 to $49,999</option>
+              <option value="7">$50,000 to $74,999</option>
+              <option value="8">$75,000 or more</option>
+            </select>
+            <p class="whyNote"><strong>Why we ask:</strong> Same reason as education. It helps the model compare you with people in similar situations.</p>
+          </div>
+        </div>
+
+        <p class="formMessage" id="formMessage"></p>
+
+        <div class="buttonRow">
+          <button class="button buttonCoral" type="submit">See my result</button>
+          <a href="home.html">Not now</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
